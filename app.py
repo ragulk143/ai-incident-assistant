@@ -3,12 +3,11 @@ import os
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, Query, HTTPException
+from fastapi.responses import Response
 from groq import Groq
+from prometheus_client import Counter, generate_latest, CONTENT_TYPE_LATEST
 
 from rag import RAGEngine
-
-from prometheus_client import Counter, generate_latest, CONTENT_TYPE_LATEST
-from fastapi.responses import Response
 
 load_dotenv()
 
@@ -28,6 +27,12 @@ rag_errors_total = Counter(
     "Total number of failed RAG requests"
 )
 
+# Controlled failure switches for demo/testing.
+chaos_mode = {
+    "index": False,
+    "apikey": False
+}
+
 
 @app.on_event("startup")
 def startup_event():
@@ -43,6 +48,7 @@ def home():
         "docs": "/docs"
     }
 
+
 @app.get("/metrics")
 def metrics():
     return Response(
@@ -50,9 +56,55 @@ def metrics():
         media_type=CONTENT_TYPE_LATEST
     )
 
+
+@app.post("/chaos/index")
+def chaos_index():
+    chaos_mode["index"] = True
+    chaos_mode["apikey"] = False
+
+    print("CHAOS: FAISS index failure enabled")
+
+    return {
+        "status": "success",
+        "message": "Simulated FAISS index failure enabled"
+    }
+
+
+@app.post("/chaos/apikey")
+def chaos_apikey():
+    chaos_mode["index"] = False
+    chaos_mode["apikey"] = True
+
+    print("CHAOS: Groq API key failure enabled")
+
+    return {
+        "status": "success",
+        "message": "Simulated Groq API key failure enabled"
+    }
+
+
+@app.post("/chaos/reset")
+def chaos_reset():
+    chaos_mode["index"] = False
+    chaos_mode["apikey"] = False
+
+    print("CHAOS: All simulated failures reset")
+
+    return {
+        "status": "success",
+        "message": "Chaos mode reset. Normal operation restored."
+    }
+
+
 @app.get("/ask")
 def ask(q: str = Query(..., min_length=3)):
     try:
+        # Simulate a FAISS retrieval failure.
+        if chaos_mode["index"]:
+            raise RuntimeError(
+                "CHAOS_INDEX: Simulated FAISS index failure"
+            )
+
         results = rag.search(q)
 
         if not results:
@@ -61,6 +113,12 @@ def ask(q: str = Query(..., min_length=3)):
                 "answer": "No matching runbook found.",
                 "sources": []
             }
+
+        # Simulate a Groq authentication failure.
+        if chaos_mode["apikey"]:
+            raise RuntimeError(
+                "CHAOS_APIKEY: Simulated Groq authentication failure"
+            )
 
         if client is None:
             raise HTTPException(
@@ -119,15 +177,14 @@ Retrieved runbooks:
             ]
         }
 
-    
     except HTTPException:
         raise
 
     except Exception as error:
         rag_errors_total.inc()
         print(f"Request failed: {type(error).__name__}: {error}")
+
         raise HTTPException(
             status_code=500,
             detail="Unable to process the question."
         )
-
