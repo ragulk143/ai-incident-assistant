@@ -1,0 +1,47 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: incident-assistant
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: incident-assistant
+  template:
+    metadata:
+      labels:
+        app: incident-assistant
+    spec:
+      containers:
+        - name: incident-assistant
+          image: ghcr.io/ragulk143/ai-incident-assistant:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            - name: GROQ_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: incident-assistant-secret
+                  key: GROQ_API_KEY
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: incident-assistant-service
+spec:
+  selector:
+    app: incident-assistant
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+  type: ClusterIP
