@@ -1,0 +1,50 @@
+{"q":"Why is my Kubernetes pod getting OOMKilled?","expect":"oom-killed.md"}
+{"q":"My container exceeds its memory limit and gets terminated","expect":"oom-killed.md"}
+{"q":"How do I troubleshoot an out of memory container?","expect":"oom-killed.md"}
+{"q":"My pod is stuck in CrashLoopBackOff","expect":"crashloop-backoff.md"}
+{"q":"My Kubernetes container keeps restarting repeatedly","expect":"crashloop-backoff.md"}
+{"q":"Application crashes every time the container starts","expect":"crashloop-backoff.md"}
+{"q":"Kubernetes cannot pull my container image","expect":"imagepullbackoff.md"}
+{"q":"My pod shows ImagePullBackOff status","expect":"imagepullbackoff.md"}
+{"q":"Container registry image download is failing","expect":"imagepullbackoff.md"}
+{"q":"My application readiness probe is failing","expect":"readiness-probe-failure.md"}
+{"q":"Kubernetes says my pod is not ready","expect":"readiness-probe-failure.md"}
+{"q":"Traffic is not reaching my pod because readiness checks fail","expect":"readiness-probe-failure.md"}
+{"q":"My application liveness probe keeps failing","expect":"liveness-probe-failure.md"}
+{"q":"Kubernetes keeps restarting my container due to health checks","expect":"liveness-probe-failure.md"}
+{"q":"My API requests fail because the API key is invalid","expect":"bad-api-key.md"}
+{"q":"The application reports an authentication error for its API key","expect":"bad-api-key.md"}
+{"q":"My API provider is returning too many requests errors","expect":"api-rate-limit.md"}
+{"q":"I am getting HTTP 429 rate limit errors","expect":"api-rate-limit.md"}
+{"q":"FAISS index is corrupted and cannot be loaded","expect":"corrupted-index.md"}
+{"q":"My vector search index is damaged","expect":"corrupted-index.md"}
+{"q":"My application cannot connect to the database","expect":"database-connection-failure.md"}
+{"q":"Database connection is being refused by the server","expect":"database-connection-failure.md"}
+{"q":"The application database connection keeps timing out","expect":"database-connection-failure.md"}
+{"q":"My Kubernetes deployment rollout is failing","expect":"deployment-rollout-failure.md"}
+{"q":"New application deployment is stuck during rollout","expect":"deployment-rollout-failure.md"}
+{"q":"My Kubernetes node is reporting disk pressure","expect":"disk-pressure.md"}
+{"q":"Container is failing because the node has no disk space","expect":"disk-pressure.md"}
+{"q":"My pods cannot resolve DNS names","expect":"dns-resolution-failure.md"}
+{"q":"Kubernetes service DNS lookup is failing","expect":"dns-resolution-failure.md"}
+{"q":"My application is consuming unusually high CPU","expect":"high-cpu-usage.md"}
+{"q":"Kubernetes pod CPU usage is constantly very high","expect":"high-cpu-usage.md"}
+{"q":"My application memory usage keeps increasing over time","expect":"memory-leak.md"}
+{"q":"The container has a memory leak","expect":"memory-leak.md"}
+{"q":"Network policy is blocking communication between pods","expect":"network-policy-blocking.md"}
+{"q":"My pod cannot communicate with another service because of network restrictions","expect":"network-policy-blocking.md"}
+{"q":"My persistent volume cannot be mounted","expect":"persistent-volume-mount-failure.md"}
+{"q":"Kubernetes pod is failing because the PVC mount failed","expect":"persistent-volume-mount-failure.md"}
+{"q":"My Kubernetes pod is stuck in Pending status","expect":"pod-pending.md"}
+{"q":"Why is Kubernetes unable to schedule my pod?","expect":"pod-pending.md"}
+{"q":"My Kubernetes service is unavailable","expect":"service-unavailable.md"}
+{"q":"Requests to my application service are failing","expect":"service-unavailable.md"}
+{"q":"My TLS certificate has expired","expect":"tls-certificate-expired.md"}
+{"q":"HTTPS connections fail because of an expired certificate","expect":"tls-certificate-expired.md"}
+{"q":"My container keeps getting killed because it runs out of memory","expect":"oom-killed.md"}
+{"q":"The application enters a restart loop after startup","expect":"crashloop-backoff.md"}
+{"q":"Kubernetes cannot download the required Docker image","expect":"imagepullbackoff.md"}
+{"q":"My application cannot reach the database endpoint","expect":"database-connection-failure.md"}
+{"q":"The deployment is not progressing to the new version","expect":"deployment-rollout-failure.md"}
+{"q":"My service hostname cannot be resolved inside the cluster","expect":"dns-resolution-failure.md"}
+{"q":"My Kubernetes node cannot provide enough memory to schedule a pod","expect":"pod-pending.md"}
