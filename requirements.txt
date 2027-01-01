@@ -1,0 +1,9 @@
+
+fastapi
+uvicorn[standard]
+fastembed
+faiss-cpu
+numpy
+groq
+python-dotenv
+prometheus-client
