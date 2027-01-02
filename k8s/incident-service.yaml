@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: incident-service
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: incident-service
+  template:
+    metadata:
+      labels:
+        app: incident-service
+    spec:
+      serviceAccountName: incident-service
+      containers:
+        - name: incident-service
+          image: ghcr.io/ragulk143/ai-incident-assistant:latest
+          imagePullPolicy: Always
+          command: ["uvicorn"]
+          args:
+            - "incident:app"
+            - "--host"
+            - "0.0.0.0"
+            - "--port"
+            - "8001"
+          ports:
+            - containerPort: 8001
+          env:
+            - name: GROQ_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: incident-assistant-secret
+                  key: GROQ_API_KEY
+            - name: APPROVAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: incident-assistant-secret
+                  key: APPROVAL_TOKEN
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: incident-service
+  namespace: default
+spec:
+  type: ClusterIP
+  selector:
+    app: incident-service
+  ports:
+    - name: http
+      port: 8001
+      targetPort: 8001

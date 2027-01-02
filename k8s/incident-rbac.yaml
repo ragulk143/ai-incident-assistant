@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: incident-service
+  namespace: default
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: incident-service-role
+  namespace: default
+rules:
+  # Read application pods and their logs
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get"]
+
+  # Only read and patch the incident-assistant Deployment
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["incident-assistant"]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: incident-service-binding
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: incident-service
+    namespace: default
+roleRef:
+  kind: Role
+  name: incident-service-role
+  apiGroup: rbac.authorization.k8s.io
