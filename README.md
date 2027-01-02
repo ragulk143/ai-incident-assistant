@@ -25,15 +25,11 @@ When an incident requires recovery, the system waits for human approval before r
 
 ## Demo
 
-<!-- Replace this placeholder with the actual demo GIF -->
+![AI Incident Assistant architecture and workflow](docs/assets/architecture-flow.gif)
 
-< align="center">
-&#x20; < src="docs/assets/demo.gif" alt="AI Incident Assistant demo" width="850"/>
-</>
+The demonstration covers RAG troubleshooting, monitoring alerts, incident investigation, and human-approved Kubernetes recovery.
 
-< align="center">   <>Demo GIF: troubleshooting, incident detection, and human-approved recovery.</> </>
-
-**Full demo video:** [Watch the project demonstration](YOUR_DEMO_VIDEO_LINK)
+**Full demo video:** Coming soon.
 
 ## Architecture
 
@@ -338,31 +334,25 @@ curl -X POST http://localhost:8000/chaos/reset
 
 ## Screenshots
 
-<!-- Add actual screenshots to docs/assets/ and update these paths -->
-
 ### RAG troubleshooting
 
+![RAG response](docs/assets/rag-responce.png)
 
+### Kubernetes deployment and human-approved recovery
 
-### Kubernetes deployment
-
-
+![Incident approval and Kubernetes recovery](docs/assets/incident-approval.png)
 
 ### Prometheus alert
 
+![Prometheus alert](docs/assets/prometheus-alert.png)
 
+### Monitoring and Alertmanager
+
+![Monitoring alerts](docs/assets/monitoring-alert.png)
 
 ### Incident report
 
-
-
-### Human-approved recovery
-
-
-
-### Recovery refusal
-
-
+![Generated incident report](docs/assets/incident-report.png)
 
 ## Setup
 
