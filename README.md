@@ -1,12 +1,15 @@
 # AI Incident Assistant for DevOps
 
-\<p align="center">
-&#x20; \<strong>AI-powered incident investigation, RAG-based troubleshooting, and human-approved Kubernetes recovery.\</strong>
-\</p>
+**AI-powered incident investigation, RAG-based troubleshooting, and human-approved Kubernetes recovery.**
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.12-blue?logo=python](https://img.shields.io/badge/Python-3.12-blue?logo=python)" />   \<img src="[https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi)" />   \<img src="[https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes)" />   \<img src="[https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker)" />   \<img src="[https://img.shields.io/badge/Prometheus-Monitoring-E6522C?logo=prometheus](https://img.shields.io/badge/Prometheus-Monitoring-E6522C?logo=prometheus)" />   \<img src="[https://img.shields.io/badge/Groq-LLM-black](https://img.shields.io/badge/Groq-LLM-black)" /> \</p>
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes)
+![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker)
+![Prometheus](https://img.shields.io/badge/Prometheus-Monitoring-E6522C?logo=prometheus)
+![Groq](https://img.shields.io/badge/Groq-LLM-black)
 
-\<p align="center">   \<a href="[https://github.com/ragulk143/ai-incident-assistant](https://github.com/ragulk143/ai-incident-assistant)">Repository\</a> ·   \<a href="#architecture">Architecture\</a> ·   \<a href="#demo">Demo\</a> ·   \<a href="#setup">Setup\</a> \</p>
+[Repository](https://github.com/ragulk143/ai-incident-assistant) · [Architecture](#architecture) · [Demo](#demo) · [Setup](#setup)
 
 ---
 
@@ -22,13 +25,13 @@ When an incident requires recovery, the system waits for human approval before r
 
 ## Demo
 
-\<!-- Replace this placeholder with the actual demo GIF -->
+<!-- Replace this placeholder with the actual demo GIF -->
 
-\<p align="center">
-&#x20; \<img src="docs/assets/demo.gif" alt="AI Incident Assistant demo" width="850"/>
-\</p>
+< align="center">
+&#x20; < src="docs/assets/demo.gif" alt="AI Incident Assistant demo" width="850"/>
+</>
 
-\<p align="center">   \<em>Demo GIF: troubleshooting, incident detection, and human-approved recovery.\</em> \</p>
+< align="center">   <>Demo GIF: troubleshooting, incident detection, and human-approved recovery.</> </>
 
 **Full demo video:** [Watch the project demonstration](YOUR_DEMO_VIDEO_LINK)
 
@@ -335,7 +338,7 @@ curl -X POST http://localhost:8000/chaos/reset
 
 ## Screenshots
 
-\<!-- Add actual screenshots to docs/assets/ and update these paths -->
+<!-- Add actual screenshots to docs/assets/ and update these paths -->
 
 ### RAG troubleshooting
 
@@ -482,4 +485,4 @@ B.Tech — Artificial Intelligence and Data Science
 
 ---
 
-\<p align="center">   \<strong>AI-assisted investigation. Human-controlled recovery.\</strong> \</p>
+< align="center">   <>AI-assisted investigation. Human-controlled recovery.</> </>
