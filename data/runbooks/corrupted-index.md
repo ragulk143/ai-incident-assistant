@@ -15,4 +15,4 @@ The RAG application cannot load or search its FAISS index.
 3. Verify vector dimensions and index loading.
 4. Run retrieval tests before restoring service.
 
-restart_helps: no
+restart_helps: yes
